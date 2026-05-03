@@ -1,0 +1,92 @@
+{
+  "name": "@aioha/magi-ui",
+  "description": "Ready-made Lit web component for Magi",
+  "version": "1.9.0-beta.1",
+  "type": "module",
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "npx @tailwindcss/cli -o build/index.css --minify && tsc --p ./tsconfig.build.json && cp -r lib/logos build/",
+    "build:bundle": "vite build --config vite.bundle.config.ts -m production",
+    "prepublish": "rm -rf build/* dist/* && pnpm run build && pnpm run build:bundle",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "aioha",
+    "magi",
+    "lit",
+    "hive",
+    "ethereum",
+    "bitcoin",
+    "blockchain",
+    "authentication",
+    "web3"
+  ],
+  "author": "techcoderx",
+  "license": "MIT",
+  "homepage": "https://aioha.dev",
+  "repository": {
+    "url": "https://github.com/aioha-hive/magi-ui"
+  },
+  "bugs": {
+    "url": "https://github.com/aioha-hive/magi-ui/issues"
+  },
+  "files": [
+    "build",
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "dependencies": {
+    "@aioha/i18n-keys": "^1.0.1",
+    "@aioha/lit-ui": "^1.9.0-beta.1",
+    "@aioha/providers": "^1.9.0-beta.3"
+  },
+  "devDependencies": {
+    "@aioha/aioha": "^1.8.5",
+    "@aioha/magi": "^0.0.7",
+    "@lit/context": "^1.1.6",
+    "@reown/appkit": "^1.8.19",
+    "@reown/appkit-adapter-bitcoin": "^1.8.19",
+    "@reown/appkit-adapter-wagmi": "^1.8.19",
+    "@tailwindcss/cli": "^4.1.18",
+    "@tailwindcss/vite": "^4.1.18",
+    "@wagmi/core": "^3.4.0",
+    "lit": "^3.3.2",
+    "tailwindcss": "^4.1.18",
+    "terser": "^5.44.1",
+    "typescript": "~5.9.3",
+    "viem": "^2.47.6",
+    "vite": "^7.2.4",
+    "wagmi": "^3.5.0"
+  },
+  "peerDependencies": {
+    "@aioha/aioha": "^1.8.5",
+    "@aioha/lit-ui": "^1.8.0",
+    "@aioha/magi": "^0.0.7",
+    "@lit/context": "^1.1.6",
+    "@wagmi/core": "^3.4.0",
+    "lit": "^3.3.2",
+    "viem": "2.x",
+    "wagmi": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@lit/context": {
+      "optional": true
+    },
+    "@wagmi/core": {
+      "optional": true
+    },
+    "lit": {
+      "optional": true
+    },
+    "viem": {
+      "optional": true
+    },
+    "wagmi": {
+      "optional": true
+    }
+  }
+}
