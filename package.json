@@ -57,7 +57,7 @@
     "lit": "^3.3.2",
     "tailwindcss": "^4.1.18",
     "terser": "^5.44.1",
-    "typescript": "~5.9.3",
+    "typescript": "^7.0.2",
     "viem": "^2.47.6",
     "vite": "^7.2.4",
     "wagmi": "^3.5.0"
