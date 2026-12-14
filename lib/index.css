@@ -93,11 +93,53 @@ hive-auth-qr {
   display: block;
 }
 
+@keyframes aioha-view-in {
+  from {
+    opacity: 0;
+    transform: translateX(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aioha-view-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.aioha-view {
+  animation: aioha-view-in 180ms cubic-bezier(0.2, 0, 0, 1) backwards;
+}
+
+.aioha-view.is-back {
+  animation-name: aioha-view-in-back;
+}
+
+.aioha-view:dir(rtl) {
+  animation-name: aioha-view-in-back;
+}
+
+.aioha-view.is-back:dir(rtl) {
+  animation-name: aioha-view-in;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aioha-modal-overlay,
   .aioha-modal-panel,
   .aioha-modal-overlay.is-closing,
-  .aioha-modal-panel.is-closing {
+  .aioha-modal-panel.is-closing,
+  .aioha-view,
+  .aioha-view.is-back,
+  .aioha-view:dir(rtl),
+  .aioha-view.is-back:dir(rtl) {
     animation: none;
   }
 }

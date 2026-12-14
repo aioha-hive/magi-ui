@@ -108,6 +108,9 @@ export class MagiModal extends LitElement {
   private _addingAcc = false
 
   @state()
+  private _viewDirection: 'forward' | 'back' = 'forward'
+
+  @state()
   private _visible = false
 
   private _hideTimer?: ReturnType<typeof setTimeout>
@@ -192,10 +195,12 @@ export class MagiModal extends LitElement {
 
   private _handleSelectUser = (newUser: string) => {
     if (newUser !== this._user) this._aioha.switchUser(newUser)
+    this._viewDirection = 'back'
     this._switchingUser = false
   }
 
   private _handleHiveLogin = (result: LoginResult) => {
+    this._viewDirection = 'forward'
     this._addingAcc = false
     this._switchingUser = false
     this._view = 'hive'
@@ -203,15 +208,18 @@ export class MagiModal extends LitElement {
   }
 
   private _handleSelectHive = () => {
+    this._viewDirection = 'forward'
     this._view = 'hive'
   }
 
   private _handleSelectEthereum = () => {
+    this._viewDirection = 'forward'
     this._view = 'ethereum'
     this.openEthModal()
   }
 
   private _handleSelectBitcoin = () => {
+    this._viewDirection = 'forward'
     this._view = 'bitcoin'
     this.openBtcModal()
   }
@@ -228,6 +236,7 @@ export class MagiModal extends LitElement {
   }
 
   private _handleBackToSelect = () => {
+    this._viewDirection = 'back'
     this._view = 'select'
   }
 
@@ -264,28 +273,13 @@ export class MagiModal extends LitElement {
     `
   }
 
-  private _renderHiveView() {
+  private _renderHiveView(viewDirClass: string) {
     const hasUsers = this._aioha.isLoggedIn() || Object.keys(this._otherUsers ?? {}).length > 0
     if (!hasUsers) {
       return html`
-        <login-modal
-          .loginTitle="${this.loginTitle}"
-          .loginHelpUrl="${this.loginHelpUrl}"
-          .loginOptions="${this.loginOptions}"
-          .discOptions="${this.discOptions}"
-          .arrangement="${this.arrangement}"
-          .forceShowProviders="${this.forceShowProviders}"
-          .onLogin="${this._handleHiveLogin}"
-          .onClose="${this._handleClose}"
-          .onCancel="${this._handleBackToSelect}"
-        ></login-modal>
-      `
-    }
-    if (this._switchingUser || this._isInactive) {
-      if (this._addingAcc) {
-        return html`
+        <div class="aioha-view ${viewDirClass}">
           <login-modal
-            loginTitle="${this._messages.t('user.addAccount')}"
+            .loginTitle="${this.loginTitle}"
             .loginHelpUrl="${this.loginHelpUrl}"
             .loginOptions="${this.loginOptions}"
             .discOptions="${this.discOptions}"
@@ -293,31 +287,57 @@ export class MagiModal extends LitElement {
             .forceShowProviders="${this.forceShowProviders}"
             .onLogin="${this._handleHiveLogin}"
             .onClose="${this._handleClose}"
-            .onCancel="${() => {
-              this._addingAcc = false
-            }}"
+            .onCancel="${this._handleBackToSelect}"
           ></login-modal>
+        </div>
+      `
+    }
+    if (this._switchingUser || this._isInactive) {
+      if (this._addingAcc) {
+        return html`
+          <div class="aioha-view ${viewDirClass}">
+            <login-modal
+              loginTitle="${this._messages.t('user.addAccount')}"
+              .loginHelpUrl="${this.loginHelpUrl}"
+              .loginOptions="${this.loginOptions}"
+              .discOptions="${this.discOptions}"
+              .arrangement="${this.arrangement}"
+              .forceShowProviders="${this.forceShowProviders}"
+              .onLogin="${this._handleHiveLogin}"
+              .onClose="${this._handleClose}"
+              .onCancel="${() => {
+                this._viewDirection = 'back'
+                this._addingAcc = false
+              }}"
+            ></login-modal>
+          </div>
         `
       }
       return html`
-        <switch-user-modal
-          .onClose="${this._handleClose}"
-          .onSelect="${this._handleSelectUser}"
-          .onAddAcc="${() => {
-            this._addingAcc = true
-          }}"
-        ></switch-user-modal>
+        <div class="aioha-view ${viewDirClass}">
+          <switch-user-modal
+            .onClose="${this._handleClose}"
+            .onSelect="${this._handleSelectUser}"
+            .onAddAcc="${() => {
+              this._viewDirection = 'forward'
+              this._addingAcc = true
+            }}"
+          ></switch-user-modal>
+        </div>
       `
     }
     return html`
-      <user-modal
-        imageServer="${this.imageServer}"
-        explorerUrl="${this.explorerUrl}"
-        .onClose="${this._handleClose}"
-        .onSwitchUser="${() => {
-          this._switchingUser = true
-        }}"
-      ></user-modal>
+      <div class="aioha-view ${viewDirClass}">
+        <user-modal
+          imageServer="${this.imageServer}"
+          explorerUrl="${this.explorerUrl}"
+          .onClose="${this._handleClose}"
+          .onSwitchUser="${() => {
+            this._viewDirection = 'forward'
+            this._switchingUser = true
+          }}"
+        ></user-modal>
+      </div>
     `
   }
 
@@ -346,6 +366,7 @@ export class MagiModal extends LitElement {
   render() {
     if (!this.displayed && !this._visible) return html``
     const closing = !this.displayed
+    const viewDirClass = this._viewDirection === 'back' ? 'is-back' : ''
     return html`
       <div class="${!this.lightMode ? 'dark' : ''}" dir="${this._resolvedDir()}">
         <div
@@ -367,13 +388,13 @@ export class MagiModal extends LitElement {
               @mousedown="${this._handleStopProp}"
             >
               ${this._view === 'select'
-                ? this._renderSelectView()
+                ? html`<div class="aioha-view ${viewDirClass}">${this._renderSelectView()}</div>`
                 : this._view === 'hive'
-                  ? this._renderHiveView()
+                  ? this._renderHiveView(viewDirClass)
                   : this._view === 'ethereum'
-                    ? this._renderEthView()
+                    ? html`<div class="aioha-view ${viewDirClass}">${this._renderEthView()}</div>`
                     : this._view === 'bitcoin'
-                      ? this._renderBtcView()
+                      ? html`<div class="aioha-view ${viewDirClass}">${this._renderBtcView()}</div>`
                       : ''}
             </div>
           </div>
