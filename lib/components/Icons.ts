@@ -2,7 +2,7 @@ import { html } from 'lit'
 
 export const CloseIcon = (srDesc = 'Close modal') => {
   return html`
-    <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+    <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
       <path
         stroke="currentColor"
         stroke-linecap="round"

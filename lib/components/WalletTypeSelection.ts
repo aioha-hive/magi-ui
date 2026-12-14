@@ -236,31 +236,43 @@ export class WalletTypeSelection extends LitElement {
         <li>
           <button
             type="button"
-            class="flex items-center w-full p-3 text-base font-bold text-gray-900 rounded-lg bg-gray-50 hover:bg-gray-100 group hover:shadow-sm hover:cursor-pointer dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white"
+            class="flex items-center gap-3 w-full p-3 text-sm font-medium text-gray-900 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 hover:shadow-sm hover:cursor-pointer dark:border-gray-500/60 dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white"
             @click="${this.onSelectHive}"
           >
-            <img src="${hiveLogo}" alt="" aria-hidden="true" class="h-5 aspect-square" />
-            <span class="flex-1 ms-3 whitespace-nowrap text-start">${this._messages.t('wallet.sectionHive')}</span>
+            <span
+              class="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-gray-200 bg-white dark:border-gray-500/60 dark:bg-gray-700"
+            >
+              <img src="${hiveLogo}" alt="" aria-hidden="true" class="h-5 w-5" />
+            </span>
+            <span class="min-w-0 flex-1 text-start break-words">${this._messages.t('wallet.sectionHive')}</span>
           </button>
         </li>
         <li>
           <button
             type="button"
-            class="flex items-center w-full p-3 text-base font-bold text-gray-900 rounded-lg bg-gray-50 hover:bg-gray-100 group hover:shadow-sm hover:cursor-pointer dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white"
+            class="flex items-center gap-3 w-full p-3 text-sm font-medium text-gray-900 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 hover:shadow-sm hover:cursor-pointer dark:border-gray-500/60 dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white"
             @click="${this.onSelectEthereum}"
           >
-            <img src="${ethereumLogo}" alt="" aria-hidden="true" class="h-5 aspect-square" />
-            <span class="flex-1 ms-3 whitespace-nowrap text-start">${this._messages.t('wallet.sectionEthereum')}</span>
+            <span
+              class="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-gray-200 bg-white dark:border-gray-500/60 dark:bg-gray-700"
+            >
+              <img src="${ethereumLogo}" alt="" aria-hidden="true" class="h-5 w-5" />
+            </span>
+            <span class="min-w-0 flex-1 text-start break-words">${this._messages.t('wallet.sectionEthereum')}</span>
           </button>
         </li>
         <li>
           <button
             type="button"
-            class="flex items-center w-full p-3 text-base font-bold text-gray-900 rounded-lg bg-gray-50 hover:bg-gray-100 group hover:shadow-sm hover:cursor-pointer dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white"
+            class="flex items-center gap-3 w-full p-3 text-sm font-medium text-gray-900 rounded-xl border border-gray-200 bg-gray-50 hover:bg-gray-100 hover:shadow-sm hover:cursor-pointer dark:border-gray-500/60 dark:bg-gray-600 dark:hover:bg-gray-500 dark:text-white"
             @click="${this.onSelectBitcoin}"
           >
-            <img src="${bitcoinLogo}" alt="" aria-hidden="true" class="h-5 aspect-square" />
-            <span class="flex-1 ms-3 whitespace-nowrap text-start">${this._messages.t('wallet.sectionBitcoin')}</span>
+            <span
+              class="flex h-10 w-10 flex-none items-center justify-center rounded-lg border border-gray-200 bg-white dark:border-gray-500/60 dark:bg-gray-700"
+            >
+              <img src="${bitcoinLogo}" alt="" aria-hidden="true" class="h-5 w-5" />
+            </span>
+            <span class="min-w-0 flex-1 text-start break-words">${this._messages.t('wallet.sectionBitcoin')}</span>
           </button>
         </li>
       </ul>

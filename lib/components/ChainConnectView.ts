@@ -25,11 +25,11 @@ export class ChainConnectView extends LitElement {
 
   render() {
     return html`
-      <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
-        <h3 id="aioha-modal-title" class="text-lg font-semibold text-gray-900 dark:text-white">${this.chainTitle}</h3>
+      <div class="sticky top-0 z-10 flex items-center justify-between p-4 md:p-5 border-b rounded-t bg-white dark:bg-gray-700 dark:border-gray-600">
+        <h3 id="aioha-modal-title" class="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">${this.chainTitle}</h3>
         <button
           type="button"
-          class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm h-8 w-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white cursor-pointer"
+          class="text-gray-500 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm h-10 w-10 ms-auto inline-flex justify-center items-center dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white cursor-pointer"
           @click="${this.onClose}"
           aria-label="${this._messages.t('modal.close')}"
         >

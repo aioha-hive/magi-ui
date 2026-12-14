@@ -8,7 +8,7 @@
   "scripts": {
     "start": "vite",
     "dev": "vite",
-    "build": "npx @tailwindcss/cli -o build/index.css --minify && tsc --p ./tsconfig.build.json && cp -r lib/logos build/",
+    "build": "npx @tailwindcss/cli -i lib/index.css -o build/index.css --minify && tsc --p ./tsconfig.build.json && cp -r lib/logos build/",
     "build:bundle": "vite build --config vite.bundle.config.ts -m production",
     "prepublish": "rm -rf build/* dist/* && pnpm run build && pnpm run build:bundle",
     "preview": "vite preview"

@@ -17,6 +17,11 @@ import './ChainConnectView.js'
 
 type MagiView = 'select' | 'hive' | 'ethereum' | 'bitcoin'
 
+const MODAL_EXIT_MS = 100
+
+const modalExitMs = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 0 : MODAL_EXIT_MS
+
 @customElement('magi-modal')
 export class MagiModal extends LitElement {
   @property({ type: Boolean })
@@ -102,6 +107,11 @@ export class MagiModal extends LitElement {
   @state()
   private _addingAcc = false
 
+  @state()
+  private _visible = false
+
+  private _hideTimer?: ReturnType<typeof setTimeout>
+
   connectedCallback() {
     super.connectedCallback()
     this._messages = this.messages ?? defaultMessages
@@ -115,6 +125,14 @@ export class MagiModal extends LitElement {
   disconnectedCallback() {
     super.disconnectedCallback()
     this._unsubscribe?.()
+    this._clearHideTimer()
+  }
+
+  private _clearHideTimer() {
+    if (this._hideTimer !== undefined) {
+      clearTimeout(this._hideTimer)
+      this._hideTimer = undefined
+    }
   }
 
   protected willUpdate(changedProperties: PropertyValues) {
@@ -127,8 +145,18 @@ export class MagiModal extends LitElement {
     if (changedProperties.has('language')) {
       this._messages.setLocale(this.language)
     }
-    if (changedProperties.has('displayed') && this.displayed) {
-      this._view = this._initialView()
+    if (changedProperties.has('displayed')) {
+      if (this.displayed) {
+        this._visible = true
+        this._clearHideTimer()
+        this._view = this._initialView()
+      } else if (this._visible) {
+        this._clearHideTimer()
+        this._hideTimer = setTimeout(() => {
+          this._hideTimer = undefined
+          this._visible = false
+        }, modalExitMs())
+      }
     }
     if (changedProperties.has('_wallet')) {
       if ((this._wallet === Wallet.Ethereum || this._wallet === Wallet.Bitcoin) && this._magi?.isConnected()) {
@@ -211,13 +239,13 @@ export class MagiModal extends LitElement {
 
   private _renderSelectView() {
     return html`
-      <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t dark:border-gray-600">
-        <h3 id="aioha-modal-title" class="text-lg font-semibold text-gray-900 dark:text-white">
+      <div class="sticky top-0 z-10 flex items-center justify-between p-4 md:p-5 border-b rounded-t bg-white dark:bg-gray-700 dark:border-gray-600">
+        <h3 id="aioha-modal-title" class="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">
           ${this._messages.t('wallet.connect')}
         </h3>
         <button
           type="button"
-          class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm h-8 w-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white cursor-pointer"
+          class="text-gray-500 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm h-10 w-10 ms-auto inline-flex justify-center items-center dark:text-gray-300 dark:hover:bg-gray-600 dark:hover:text-white cursor-pointer"
           @click="${this._handleClose}"
           aria-label="${this._messages.t('modal.close')}"
         >
@@ -316,8 +344,8 @@ export class MagiModal extends LitElement {
   }
 
   render() {
-    if (!this.displayed) return html``
-    const maxWClass = this.arrangement === 'grid' ? 'md:max-w-xl max-w-md' : 'max-w-md'
+    if (!this.displayed && !this._visible) return html``
+    const closing = !this.displayed
     return html`
       <div class="${!this.lightMode ? 'dark' : ''}" dir="${this._resolvedDir()}">
         <div
@@ -325,13 +353,17 @@ export class MagiModal extends LitElement {
           role="dialog"
           aria-modal="true"
           aria-labelledby="aioha-modal-title"
-          class="overflow-y-auto overflow-x-hidden fixed top-0 inset-x-0 z-50 flex justify-center items-center w-full md:inset-0 h-full bg-black/60"
+          class="aioha-modal-overlay overflow-y-auto overflow-x-hidden fixed inset-0 z-50 flex justify-center items-center w-full h-dvh bg-black/50 backdrop-blur-sm ${closing
+            ? 'is-closing'
+            : ''}"
           @mousedown="${this._handleClose}"
           @keydown="${this._handleKeyDown}"
         >
-          <div class="relative p-4 ${maxWClass} max-h-full">
+          <div class="relative w-full p-4 max-w-md md:has-[.aioha-provider-grid]:max-w-xl">
             <div
-              class="relative bg-white rounded-lg shadow-sm dark:bg-gray-700 min-w-sm"
+              class="aioha-modal-panel relative w-full min-w-0 max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain rounded-2xl bg-white shadow-xl ring-1 ring-black/5 dark:bg-gray-700 dark:ring-white/10 ${closing
+                ? 'is-closing'
+                : ''}"
               @mousedown="${this._handleStopProp}"
             >
               ${this._view === 'select'

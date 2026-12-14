@@ -31,3 +31,73 @@
 :host {
   --tw-border-style: solid;
 }
+
+@keyframes aioha-modal-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aioha-modal-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aioha-modal-overlay-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes aioha-modal-panel-out {
+  to {
+    opacity: 0;
+    transform: translateY(0.25rem) scale(0.98);
+  }
+}
+
+.aioha-modal-overlay {
+  animation: aioha-modal-overlay-in 100ms ease-out;
+}
+
+.aioha-modal-panel {
+  animation: aioha-modal-panel-in 100ms ease-out;
+}
+
+.aioha-modal-overlay.is-closing {
+  animation: aioha-modal-overlay-out 100ms ease-in forwards;
+}
+
+.aioha-modal-panel.is-closing {
+  animation: aioha-modal-panel-out 100ms ease-in forwards;
+}
+
+wallet-type-selection,
+chain-connect-view,
+login-modal,
+switch-user-modal,
+user-modal,
+provider-selection,
+username-input,
+account-discovery,
+hive-auth-qr {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aioha-modal-overlay,
+  .aioha-modal-panel,
+  .aioha-modal-overlay.is-closing,
+  .aioha-modal-panel.is-closing {
+    animation: none;
+  }
+}
