@@ -14,6 +14,7 @@ import { defaultMessages, MessagesCtx, type Messages } from '../i18n.js'
 import { CloseIcon } from './Icons.js'
 import './WalletTypeSelection.js'
 import './ChainConnectView.js'
+import { colorSchemeClass, type ColorScheme } from '../color-scheme.js'
 
 type MagiView = 'select' | 'hive' | 'ethereum' | 'bitcoin'
 
@@ -29,6 +30,9 @@ export class MagiModal extends LitElement {
 
   @property({ type: Boolean })
   lightMode = false
+
+  @property({ type: String })
+  colorScheme?: ColorScheme
 
   @property({ type: String })
   loginTitle?: string
@@ -367,8 +371,13 @@ export class MagiModal extends LitElement {
     if (!this.displayed && !this._visible) return html``
     const closing = !this.displayed
     const viewDirClass = this._viewDirection === 'back' ? 'is-back' : ''
+    const schemeClass = colorSchemeClass(this.colorScheme)
     return html`
-      <div class="${!this.lightMode ? 'dark' : ''}" dir="${this._resolvedDir()}">
+      <div
+        class="${!this.lightMode ? 'dark' : ''}${schemeClass ? ` ${schemeClass}` : ''}"
+        dir="${this._resolvedDir()}"
+        data-color-scheme="${this.colorScheme ?? 'default'}"
+      >
         <div
           id="magi-modal"
           role="dialog"
@@ -419,6 +428,7 @@ interface InitMagiModalOptions {
   openBtcModal: () => any
   displayed?: boolean
   lightMode?: boolean
+  colorScheme?: ColorScheme
   loginTitle?: string
   loginHelpUrl?: string
   loginOptions: LoginOptions
@@ -445,6 +455,7 @@ export const initModal = (
     openBtcModal,
     displayed = false,
     lightMode = false,
+    colorScheme,
     loginTitle,
     loginHelpUrl,
     loginOptions,
@@ -473,6 +484,7 @@ export const initModal = (
   const modal = document.createElement('magi-modal')
   modal.displayed = displayed
   modal.lightMode = lightMode
+  modal.colorScheme = colorScheme
   if (loginTitle !== undefined) modal.loginTitle = loginTitle
   modal.loginHelpUrl = loginHelpUrl
   modal.loginOptions = loginOptions

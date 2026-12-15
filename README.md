@@ -93,6 +93,7 @@ export class AppRoot extends LitElement {
 |---|---|---|
 | `displayed` | Whether the modal is open. | `false` |
 | `lightMode` | Display the modal in light mode. | `false` |
+| `colorScheme` | Named color scheme for the modal (e.g. `red`, `green`, `blue`). See [Color scheme](#color-scheme). | `undefined` |
 | `loginTitle` | Hive login title. | "Connect Wallet" |
 | `loginHelpUrl` | Help URL under provider selection. | *undefined* |
 | `loginOptions` | Aioha login options. | *required* |
@@ -110,6 +111,36 @@ export class AppRoot extends LitElement {
 | `onClose` | Modal close callback. | *undefined* |
 
 The modal auto-closes once Magi reports a connected Ethereum or Bitcoin wallet, mirroring the behavior of Hive logins handled by the embedded `<login-modal>`.
+
+## Color scheme
+
+Set `colorScheme` to recolor the modal with a named color preset. The preset changes the neutral palette used for the panel, surfaces, borders and text while keeping the existing light and dark mode behavior.
+
+```ts
+html`
+  <magi-modal
+    ?displayed=${this._modalDisplayed}
+    colorScheme="red"
+    .loginOptions=${{ msg: 'Login', keyType: KeyTypes.Posting }}
+    .openEthModal=${() => this._appKit.open({ view: 'Connect', namespace: 'eip155' })}
+    .openBtcModal=${() => this._appKit.open({ view: 'Connect', namespace: 'bip122' })}
+    .onClose=${() => (this._modalDisplayed = false)}
+  ></magi-modal>
+`
+```
+
+When using `initModal()`, pass the same value as the `colorScheme` option:
+
+```ts
+const modal = initModal(aioha, magi, element, {
+  loginOptions: { msg: 'Login', keyType: KeyTypes.Posting },
+  openEthModal,
+  openBtcModal,
+  colorScheme: 'red'
+})
+```
+
+Accepted values: `default`, `red`, `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink` and `rose`.
 
 ## Universal Web Component
 

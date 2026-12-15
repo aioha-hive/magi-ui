@@ -10,6 +10,7 @@ import type { Config } from '@wagmi/core'
 import type { Arrangement } from '@aioha/lit-ui'
 import { styles } from '../lib/styles.js'
 import { defaultMessages } from '../lib/i18n.js'
+import { COLOR_SCHEMES, type ColorScheme } from '../lib/color-scheme.js'
 import '../lib'
 
 const projectId = (import.meta as any).env?.VITE_REOWN_PROJECT_ID || 'YOUR_PROJECT_ID'
@@ -84,6 +85,9 @@ export class MyElement extends LitElement {
   private _lightMode = false
 
   @state()
+  private _colorScheme: ColorScheme = 'default'
+
+  @state()
   private _language = 'en'
 
   @state()
@@ -97,6 +101,10 @@ export class MyElement extends LitElement {
 
   private _handleArrangementChange = (e: Event) => {
     this._arrangement = (e.target as HTMLSelectElement).value as Arrangement
+  }
+
+  private _handleColorSchemeChange = (e: Event) => {
+    this._colorScheme = (e.target as HTMLSelectElement).value as ColorScheme
   }
 
   private _appKit?: ReturnType<typeof createAppKit>
@@ -187,6 +195,18 @@ export class MyElement extends LitElement {
               ${this._lightMode ? 'Dark mode' : 'Light mode'}
             </button>
             <label class="text-sm text-gray-700 dark:text-gray-200 inline-flex items-center gap-2">
+              <span>Color scheme</span>
+              <select
+                class="text-sm rounded-lg border border-gray-300 bg-white text-gray-900 px-2 py-1.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white focus:outline-hidden"
+                .value="${this._colorScheme}"
+                @change="${this._handleColorSchemeChange}"
+              >
+                ${COLOR_SCHEMES.map(
+                  (scheme) => html`<option value="${scheme}" ?selected="${this._colorScheme === scheme}">${scheme}</option>`
+                )}
+              </select>
+            </label>
+            <label class="text-sm text-gray-700 dark:text-gray-200 inline-flex items-center gap-2">
               <span>Language</span>
               <select
                 class="text-sm rounded-lg border border-gray-300 bg-white text-gray-900 px-2 py-1.5 dark:bg-gray-800 dark:border-gray-700 dark:text-white focus:outline-hidden"
@@ -216,6 +236,7 @@ export class MyElement extends LitElement {
             <magi-modal
               ?displayed=${this._modalDisplayed}
               ?lightMode=${this._lightMode}
+              .colorScheme=${this._colorScheme}
               language="${this._language}"
               arrangement="${this._arrangement}"
               .loginOptions=${{ msg: 'Magi UI Dev Login', keyType: KeyTypes.Posting }}
