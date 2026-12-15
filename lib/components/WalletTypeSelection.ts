@@ -163,7 +163,7 @@ export class WalletTypeSelection extends LitElement {
             ${this._menuOpen
               ? html`
                   <ul
-                    class="absolute top-full left-0 mt-1 z-20 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg py-1 min-w-full"
+                    class="absolute bottom-full left-0 mb-1 z-20 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg shadow-lg py-1 min-w-full"
                   >
                     ${VIEW_ONLY_CHAINS.map(
                       (c) => html`
